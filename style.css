@@ -1,0 +1,180 @@
+:root {
+  --bg: #101828;
+  --panel: #1d2939;
+  --text: #f2f4f7;
+  --muted: #98a2b3;
+  --board: #2456c9;
+  --hole: #0c1322;
+  --p1: #e5484d;
+  --p2: #ffc53d;
+  /* la grille tient aussi en hauteur (ecrans bas, telephone couche) */
+  --width: min(100vw - 24px, 560px, max(280px, (100vh - 270px) * 1.14));
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+h1 { margin: 0; font-size: 1.6rem; }
+
+p { margin: 0; text-align: center; }
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 8px;
+}
+
+.settings label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+[hidden] { display: none !important; }
+
+select, #new-game {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #475467;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 40px;
+}
+
+#new-game { cursor: pointer; }
+
+.scores {
+  display: flex;
+  gap: 8px;
+  width: var(--width);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.card.active { border-color: var(--text); }
+.card strong { margin-left: auto; font-size: 1.3rem; }
+
+.token { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+
+/* Les deux couleurs se distinguent aussi par leur motif. */
+.p1 { --token: var(--p1); }
+.p2 { --token: var(--p2); }
+.token.p1, .cell.p1::after { background: radial-gradient(circle, transparent 34%, #0004 36% 50%, transparent 52%) var(--token); }
+.token.p2, .cell.p2::after { background: radial-gradient(circle, #0004 24%, transparent 26%) var(--token); }
+
+#status { min-height: 1.4em; font-size: 1.1rem; font-weight: 600; }
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: var(--width);
+  padding: 6px;
+  background: var(--board);
+  border-radius: 14px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.column:focus-visible { outline: 3px solid var(--text); outline-offset: -2px; }
+
+@media (hover: hover) {
+  .column:hover { background: #ffffff1f; }
+  #board[data-turn=""] .column:hover { background: transparent; }
+}
+
+.cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cell::before, .cell::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+}
+
+.cell::before { background: var(--hole); }
+.cell::after { display: none; }
+
+.cell.p1::after, .cell.p2::after {
+  display: block;
+  z-index: 1;
+  box-shadow: inset 0 -3px 6px #0005;
+}
+
+.cell.last::after { animation: fall 0.35s cubic-bezier(0.5, 0, 1, 1); }
+
+#board.over .cell:not(.win)::after { opacity: 0.55; }
+.cell.win::after { box-shadow: 0 0 0 3px var(--text); }
+
+@keyframes fall {
+  from { transform: translateY(calc(var(--fall) * -125%)); }
+}
+
+.help { color: var(--muted); font-size: 0.85rem; max-width: var(--width); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.last::after { animation: none; }
+}
+
+/* Telephone couche : les commandes a gauche, la grille a droite sur toute la hauteur. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --width: min(100vw - 340px, (100vh - 24px) * 1.14); }
+
+  main {
+    display: grid;
+    grid-template-columns: 280px auto;
+    justify-content: center;
+    align-content: center;
+    justify-items: center;
+    column-gap: 16px;
+    row-gap: 8px;
+    min-height: 100vh;
+  }
+
+  main > * { grid-column: 1; }
+  .scores, .help { width: 100%; }
+  #board { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+}

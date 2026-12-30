@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puissance 4</title>
+  <meta name="description" content="Jeu de Puissance 4 dans le navigateur, à deux ou contre l'ordinateur.">
+  <meta name="theme-color" content="#101828">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/ui.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Puissance 4</h1>
+
+    <div class="settings">
+      <label>Adversaire
+        <select id="mode">
+          <option value="ordinateur">Ordinateur</option>
+          <option value="deux">Deux joueurs</option>
+        </select>
+      </label>
+      <label>Niveau
+        <select id="level">
+          <option value="facile">Facile</option>
+          <option value="moyen" selected>Moyen</option>
+          <option value="difficile">Difficile</option>
+        </select>
+      </label>
+      <button type="button" id="new-game">Nouvelle partie</button>
+    </div>
+
+    <div class="scores">
+      <div class="card" id="card-1"><span class="token p1"></span><span id="name-1"></span><strong id="score-1">0</strong></div>
+      <div class="card" id="card-2"><span class="token p2"></span><span id="name-2"></span><strong id="score-2">0</strong></div>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <div id="board" role="group" aria-label="Grille de jeu"></div>
+
+    <p class="help">Touchez une colonne (ou touches 1 à 7). Alignez quatre jetons pour gagner.</p>
+    <noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
+  </main>
+</body>
+</html>
